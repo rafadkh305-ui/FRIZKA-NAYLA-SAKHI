@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk Frizka Di 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #faf5f0;
+      --ivory: #fffdfb;
+      --blush-soft: #f3e4e7;
+      --dusty-rose: #b87a89;
+      --rose-deep: #8c5262;
+      --sage: #7c9082;
+      --ink: #3f3135;
+      --ink-muted: #786369;
+      --border-soft: #ead8dc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(235, 208, 214, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 88% 90%, rgba(188, 206, 193, 0.35) 0%, transparent 48%),
+        linear-gradient(165deg, #fcf8f5 0%, #f5ece8 55%, #efe4e3 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+      padding: 24px;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 1.4s ease, color 1s ease;
+    }
+
+    body.sky-mode {
+      --cream: #eef6fc;
+      --ivory: #f9fcff;
+      --blush-soft: #dceefa;
+      --dusty-rose: #5d97c4;
+      --rose-deep: #2f6c9c;
+      --sage: #4a7c9b;
+      --ink: #233848;
+      --ink-muted: #56738a;
+      --border-soft: #c9e1f2;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(164, 216, 248, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 88% 88%, rgba(196, 232, 252, 0.65) 0%, transparent 52%),
+        linear-gradient(165deg, #eaf6fe 0%, #d7ecfa 55%, #c5e2f7 100%);
+    }
+
+    .botanical-corner {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+      transition: opacity 1s ease, filter 1.2s ease;
+    }
+    body.sky-mode .botanical-corner {
+      opacity: 0.45;
+      filter: hue-rotate(165deg) saturate(0.75);
+    }
+    .botanical-tl { top: -18px; left: -18px; width: 240px; }
+    .botanical-br { bottom: -24px; right: -18px; width: 260px; transform: rotate(180deg); }
+
+    .cloud-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      pointer-events: none;
+    }
+    .cloud-half {
+      width: 50%;
+      height: 100%;
+      position: relative;
+      transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.8s ease, background 1.2s ease;
+    }
+    .cloud-left {
+      background: linear-gradient(90deg, #fcf7f4 0%, #f5eae8 80%, rgba(245, 234, 232, 0.92) 100%);
+    }
+    .cloud-right {
+      background: linear-gradient(270deg, #fcf7f4 0%, #f5eae8 80%, rgba(245, 234, 232, 0.92) 100%);
+    }
+    body.sky-mode .cloud-left {
+      background: linear-gradient(90deg, #eff8fe 0%, #d9eefb 80%, rgba(217, 238, 251, 0.92) 100%);
+    }
+    body.sky-mode .cloud-right {
+      background: linear-gradient(270deg, #eff8fe 0%, #d9eefb 80%, rgba(217, 238, 251, 0.92) 100%);
+    }
+    .cloud-overlay.open .cloud-left { transform: translateX(-110%); opacity: 0; }
+    .cloud-overlay.open .cloud-right { transform: translateX(110%); opacity: 0; }
+    .cloud-puff {
+      position: absolute;
+      background: rgba(255, 252, 250, 0.96);
+      border-radius: 50%;
+      filter: blur(10px);
+    }
+    .cloud-left .cloud-puff:nth-child(1) { width: 220px; height: 220px; top: -40px; right: -100px; }
+    .cloud-left .cloud-puff:nth-child(2) { width: 270px; height: 270px; top: 32%; right: -120px; }
+    .cloud-left .cloud-puff:nth-child(3) { width: 230px; height: 230px; bottom: -50px; right: -110px; }
+    .cloud-right .cloud-puff:nth-child(1) { width: 220px; height: 220px; top: -40px; left: -100px; }
+    .cloud-right .cloud-puff:nth-child(2) { width: 270px; height: 270px; top: 32%; left: -120px; }
+    .cloud-right .cloud-puff:nth-child(3) { width: 230px; height: 230px; bottom: -50px; left: -110px; }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      width: 100%;
+      background: rgba(255, 253, 251, 0.9);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 38px 32px 34px;
+      box-shadow: 0 22px 54px rgba(102, 74, 83, 0.09);
+      text-align: center;
+      transition: background 1.2s ease, border-color 1.2s ease, box-shadow 1.2s ease;
+    }
+    body.sky-mode .card {
+      background: rgba(246, 251, 255, 0.9);
+      box-shadow: 0 22px 54px rgba(47, 108, 156, 0.14);
+    }
+
+    .emblem {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 10px;
+      transition: filter 1.2s ease;
+    }
+    body.sky-mode .emblem {
+      filter: hue-rotate(165deg) saturate(0.8);
+    }
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .time-box {
+      background: var(--cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px 8px;
+      transition: background 1.2s ease, border-color 1.2s ease;
+    }
+    .number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+      display: block;
+      line-height: 1.1;
+      transition: color 1.2s ease;
+    }
+    .label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      display: block;
+    }
+    .lock-note {
+      display: inline-block;
+      background: var(--blush-soft);
+      color: var(--rose-deep);
+      font-size: 0.8rem;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .pin-section { display: none; margin-top: 8px; animation: fadeIn 0.7s ease forwards; }
+    .pin-input {
+      width: 180px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #dec6cc;
+      background: var(--ivory);
+      font-size: 1.3rem;
+      letter-spacing: 8px;
+      text-align: center;
+      color: var(--ink);
+      outline: none;
+      margin-bottom: 14px;
+    }
+    .pin-input:focus {
+      border-color: var(--dusty-rose);
+      box-shadow: 0 0 0 4px rgba(184, 122, 137, 0.14);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 24px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #c48594, #9b6070);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(155, 96, 112, 0.22);
+      transition: transform 0.2s, background 1.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1.5px); }
+    .error-msg { color: #a6465d; font-size: 0.82rem; margin-top: 10px; min-height: 18px; }
+
+    .letter-section { display: none; text-align: left; animation: fadeIn 0.9s ease forwards; }
+    .letter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .page-indicator {
+      font-size: 0.78rem;
+      color: var(--sage);
+      font-weight: 600;
+      background: #f1f5f2;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #dbe4de;
+    }
+
+    .paper-stage { min-height: 245px; padding: 6px 2px 12px; }
+    .typed-paragraph {
+      font-size: 0.96rem;
+      line-height: 1.88;
+      color: var(--ink);
+      margin-bottom: 15px;
+      white-space: pre-wrap;
+    }
+    .pen-cursor {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: -4px;
+      margin-left: 3px;
+      color: var(--rose-deep);
+      animation: penBob 0.9s ease-in-out infinite;
+    }
+    @keyframes penBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(-6deg); }
+    }
+
+    .letter-sign {
+      margin-top: 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--rose-deep);
+      text-align: right;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .letter-sign.visible { opacity: 1; }
+
+    .final-countdown-view { display: none; text-align: center; animation: fadeIn 0.8s ease forwards; }
+
+    .letter-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #f2e6e9;
+    }
+    .btn-ghost {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--ivory);
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--dusty-rose); color: var(--rose-deep); }
+    .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+    .action-group { display: flex; align-items: center; gap: 12px; }
+    .btn-link-subtle {
+      font-size: 0.78rem;
+      color: var(--sage);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 252, 250, 0.92);
+      border: 1px solid var(--border-soft);
+      color: var(--rose-deep);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(102, 74, 83, 0.12);
+      backdrop-filter: blur(8px);
+      transition: background 1.2s ease, border-color 1.2s ease, color 1.2s ease;
+    }
+    body.sky-mode .music-btn {
+      background: rgba(242, 250, 255, 0.92);
+      box-shadow: 0 8px 24px rgba(47, 108, 156, 0.15);
+    }
+    .music-btn.visible { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 500px) {
+      .card { padding: 28px 18px 26px; margin-bottom: 58px; }
+      h1 { font-size: 1.9rem; }
+      .number { font-size: 1.65rem; }
+      .countdown { gap: 7px; }
+      .botanical-tl { width: 165px; }
+      .botanical-br { width: 175px; }
+    }
+  </style>
+</head>
+<body>
+
+  <svg class="botanical-corner botanical-tl" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18 242 C68 182, 112 132, 156 82" stroke="#7c9082" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M62 188 C36 176, 20 156, 18 134 C42 144, 58 164, 62 188Z" fill="#b7c8bc"/>
+    <path d="M104 140 C124 156, 146 158, 166 150 C146 134, 124 130, 104 140Z" fill="#a8bab0"/>
+    <g transform="translate(156, 82) rotate(-28)">
+      <path d="M0 0 C-14 -34, -10 -66, 0 -86 C10 -66, 14 -34, 0 0Z" fill="#fffaf8" stroke="#dfb9c2" stroke-width="1.3"/>
+      <path d="M0 0 C-36 -22, -62 -20, -82 -8 C-56 6, -28 8, 0 0Z" fill="#f7e6ea" stroke="#dfb9c2" stroke-width="1.3"/>
+      <path d="M0 0 C36 -22, 62 -20, 82 -8 C56 6, 28 8, 0 0Z" fill="#f7e6ea" stroke="#dfb9c2" stroke-width="1.3"/>
+      <path d="M0 0 C-26 24, -44 48, -54 72 C-30 56, -12 32, 0 0Z" fill="#fdf3f5" stroke="#dfb9c2" stroke-width="1.2"/>
+      <path d="M0 0 C26 24, 44 48, 54 72 C30 56, 12 32, 0 0Z" fill="#fdf3f5" stroke="#dfb9c2" stroke-width="1.2"/>
+      <circle cx="-4" cy="-24" r="1.4" fill="#a65d6e"/>
+      <circle cx="4" cy="-32" r="1.3" fill="#a65d6e"/>
+      <path d="M0 0 Q-12 -32 -22 -52" stroke="#b68757" stroke-width="1.5" stroke-linecap="round"/>
+      <ellipse cx="-23" cy="-54" rx="4.2" ry="2.2" transform="rotate(-35 -23 -54)" fill="#8e4e38"/>
+      <path d="M0 0 Q14 -30 25 -48" stroke="#b68757" stroke-width="1.5" stroke-linecap="round"/>
+      <ellipse cx="26" cy="-50" rx="4.2" ry="2.2" transform="rotate(35 26 -50)" fill="#8e4e38"/>
+      <path d="M0 0 Q0 -36 2 -60" stroke="#b68757" stroke-width="1.5" stroke-linecap="round"/>
+      <ellipse cx="2" cy="-62" rx="4.2" ry="2.2" fill="#8e4e38"/>
+    </g>
+  </svg>
+
+  <svg class="botanical-corner botanical-br" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18 242 C68 182, 112 132, 156 82" stroke="#7c9082" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M62 188 C36 176, 20 156, 18 134 C42 144, 58 164, 62 188Z" fill="#b7c8bc"/>
+    <g transform="translate(156, 82) rotate(-22) scale(0.85)">
+      <path d="M0 0 C-14 -34, -10 -66, 0 -86 C10 -66, 14 -34, 0 0Z" fill="#fffaf8" stroke="#dfb9c2" stroke-width="1.3"/>
+      <path d="M0 0 C-36 -22, -62 -20, -82 -8 C-56 6, -28 8, 0 0Z" fill="#f7e6ea" stroke="#dfb9c2" stroke-width="1.3"/>
+      <path d="M0 0 C36 -22, 62 -20, 82 -8 C56 6, 28 8, 0 0Z" fill="#f7e6ea" stroke="#dfb9c2" stroke-width="1.3"/>
+      <path d="M0 0 C-26 24, -44 48, -54 72 C-30 56, -12 32, 0 0Z" fill="#fdf3f5" stroke="#dfb9c2" stroke-width="1.2"/>
+      <path d="M0 0 C26 24, 44 48, 54 72 C30 56, 12 32, 0 0Z" fill="#fdf3f5" stroke="#dfb9c2" stroke-width="1.2"/>
+      <path d="M0 0 Q-12 -32 -22 -52" stroke="#b68757" stroke-width="1.5" stroke-linecap="round"/>
+      <ellipse cx="-23" cy="-54" rx="4" ry="2.1" fill="#8e4e38"/>
+      <path d="M0 0 Q14 -30 25 -48" stroke="#b68757" stroke-width="1.5" stroke-linecap="round"/>
+      <ellipse cx="26" cy="-50" rx="4" ry="2.1" fill="#8e4e38"/>
+    </g>
+  </svg>
+
+  <div class="cloud-overlay" id="cloud-overlay">
+    <div class="cloud-half cloud-left">
+      <div class="cloud-puff"></div><div class="cloud-puff"></div><div class="cloud-puff"></div>
+    </div>
+    <div class="cloud-half cloud-right">
+      <div class="cloud-puff"></div><div class="cloud-puff"></div><div class="cloud-puff"></div>
+    </div>
+  </div>
+
+  <audio id="access-music" loop preload="auto">
+    <source src="salpriadi.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="feb-music" loop preload="auto">
+    <source src="sertamulia.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-btn" id="music-btn" onclick="toggleMusic()">
+    <span id="music-icon">❚❚</span>
+    <span id="music-text">Jeda Musik</span>
+  </button>
+
+  <div class="card">
+    <svg class="emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 36 C25 18, 28 8, 32 4 C36 8, 39 18, 32 36Z" fill="#fffaf8" stroke="#d8b0ba" stroke-width="1.2"/>
+      <path d="M32 36 C16 24, 8 26, 4 32 C14 38, 24 39, 32 36Z" fill="#f5e1e6" stroke="#d8b0ba" stroke-width="1.2"/>
+      <path d="M32 36 C48 24, 56 26, 60 32 C50 38, 40 39, 32 36Z" fill="#f5e1e6" stroke="#d8b0ba" stroke-width="1.2"/>
+      <path d="M32 36 C22 47, 17 55, 14 60 C22 55, 28 47, 32 36Z" fill="#fbf2f4" stroke="#d8b0ba" stroke-width="1.1"/>
+      <path d="M32 36 C42 47, 47 55, 50 60 C42 55, 36 47, 32 36Z" fill="#fbf2f4" stroke="#d8b0ba" stroke-width="1.1"/>
+      <path d="M32 36 L24 17 M32 36 L40 17 M32 36 L32 14" stroke="#b68757" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="24" cy="16" r="2" fill="#8e4e38"/>
+      <circle cx="40" cy="16" r="2" fill="#8e4e38"/>
+      <circle cx="32" cy="13" r="2" fill="#8e4e38"/>
+    </svg>
+
+    <!-- 1. Countdown -->
+    <div id="locked-view">
+      <div class="eyebrow">Pesan 2027</div>
+      <h1>Masih Menunggu Waktu</h1>
+      <p class="subtitle">Ada beberapa lembar catatan kecil dari aku yang baru boleh kamu dibuka saat tahun 2027.</p>
+      <div class="countdown">
+        <div class="time-box"><span class="number" id="days">00</span><span class="label">Hari</span></div>
+        <div class="time-box"><span class="number" id="hours">00</span><span class="label">Jam</span></div>
+        <div class="time-box"><span class="number" id="minutes">00</span><span class="label">Menit</span></div>
+        <div class="time-box"><span class="number" id="seconds">00</span><span class="label">Detik</span></div>
+      </div>
+      <div class="lock-note">Terkunci hingga 1 Januari 2027 • 00:00 WIB</div>
+    </div>
+
+    <!-- 2. PIN -->
+    <div id="pin-view" class="pin-section">
+      <div class="eyebrow">1 Januari 2027</div>
+      <h1>Masukkan PIN</h1>
+      <p class="subtitle">Waktunya sudah tiba. Ketik 6 digit PIN untuk membuka halaman pertama.</p>
+      <input type="password" id="pin-input" class="pin-input" maxlength="6" placeholder="••••••" inputmode="numeric">
+      <div><button class="btn-primary" onclick="checkPin()">Buka Catatan</button></div>
+      <div id="error-msg" class="error-msg"></div>
+    </div>
+
+    <!-- 3. Surat Multi-Halaman (Halaman 1 - 3) -->
+    <div id="letter-view" class="letter-section">
+      <div class="letter-top">
+        <div class="page-title" id="page-title">Halaman 1</div>
+        <div class="page-indicator" id="page-indicator">1 / 3</div>
+      </div>
+
+      <div class="paper-stage" id="paper-stage"></div>
+
+      <div class="letter-sign" id="letter-sign">
+        Rafadithya Khairullah,<br>
+        Jakarta, 31 Desemeber 2026.
+      </div>
+
+      <div class="letter-nav">
+        <button class="btn-ghost" id="btn-prev" onclick="changePage(-1)">Sebelumnya</button>
+        <div class="action-group">
+          <button class="btn-link-subtle" id="btn-skip" onclick="revealCurrentPageInstant()">Tampilkan semua</button>
+          <button class="btn-link-subtle" onclick="replayCurrentPage()">Ulangi</button>
+        </div>
+        <button class="btn-primary" id="btn-next" onclick="changePage(1)">Berikutnya</button>
+      </div>
+    </div>
+
+    <!-- 4. Hitung Mundur Akhir (3 Februari 2027) -->
+    <div id="final-countdown-view" class="final-countdown-view">
+      <div class="countdown">
+        <div class="time-box"><span class="number" id="feb-days">00</span><span class="label">Hari</span></div>
+        <div class="time-box"><span class="number" id="feb-hours">00</span><span class="label">Jam</span></div>
+        <div class="time-box"><span class="number" id="feb-minutes">00</span><span class="label">Menit</span></div>
+        <div class="time-box"><span class="number" id="feb-seconds">00</span><span class="label">Detik</span></div>
+      </div>
+      <div class="lock-note">Terkunci hingga 3 Februari 2027</div>
+    </div>
+  </div>
+
+  <script>
+    const targetDate = new Date("2027-01-01T00:00:00+07:00").getTime();
+    const febTargetDate = new Date("2027-02-03T00:00:00+07:00").getTime();
+    const SECRET_PIN = "020826";
+
+    const CHAR_DELAY_MS = 68;
+    const PARAGRAPH_PAUSE_MS = 650;
+    const PUNCTUATION_PAUSE_MS = 240;
+
+    const pages = [
+      {
+        title: "Prolog",
+        paragraphs: [
+          "Halo sayang,",
+          " nggak kerasa aku udah ngelewatin setahun sama kamu, aku ga pernah nyangka ada bagian ini di masa SMA, trimakasih udah bersedia menjadi bagian dari cerita aku, trimaksih udah bersedia berproses bersama hingga jadi kita yang hari ini. senang rasanya bisa kenal sama kamu di tahun ini, the most beautiful gift is that i know you. Mungkin bagimu kehadiranmu hanyalah bagian kecil dari keseharian yang berulang, tetapi tanpa kamu sadari, ada banyak hal sederhana yang sudah kita lakukan bersama, aku ngerasa hidup sedikit lebih menarik dan tidak membosankan. Terima kasih sudah hadir, sudah berbagi cerita, tawa, dan waktu. If there's one thing I would never regret about this year, it's getting to know you. Aku tidak tahu kejutan apa yang sudah disiapkan tahun depan untuk kita, tetapi satu hal yang pasti, aku berharap masih ada banyak kesempatan untuk mengenalmu lebih jauh, menciptakan cerita baru, dan mengumpulkan lebih banyak kenangan bersama. Among all the beautiful things this year has given me, meeting you will always be one of my favorite blessings."
+        ]
+      },
+      {
+        title: "wish",
+        paragraphs: [
+          "Happy New Year, my favorite person. untuk mu Frizka Nayla Sakhi. Semoga setiap langkah yang kamu ambil selalu menemukan arah terbaiknya. Semoga segala sesuatu yang sedang kamu perjuangkan perlahan membuahkan hasil, segala impian yang selama ini kamu simpan tidak hanya menjadi angan-angan, dan setiap doa yang pernah kamu panjatkan dalam diam satu per satu menemukan jawabannya. Aku berharap tahun ini menjadi tahun yang penuh dengan hal-hal baik untukmu. Tahun ketika kamu lebih banyak tersenyum daripada bersedih, lebih banyak merasakan ketenangan daripada kekhawatiran, dan lebih sering menemukan alasan untuk lebih bersyukur daripada mengeluh tentang keadaan. May this year bring you beautiful surprises, unexpected blessings, and moments that make you realize how wonderful life can be."
+        ]
+      },
+      {
+        title: "Outro",
+        paragraphs: [
+          "Aku juga berharap kamu selalu diberikan kesehatan, kekuatan, dan keberanian untuk menghadapi apa pun yang ada di depanmu. Jangan terlalu keras kepada diri kamu sendiri, ya. ngga apa apa kalo sesekali kamu merasa lelah, ngga apa apa jika ada sesuatu yang belum berhasil, dan ngga apa apa jika perjalananmu sedikit lebih lambat dibandingkan orang lain. Sebab setiap orang punya waktunya masing-masing, dan kamu tidak perlu terburu-buru untuk sampai pada tujuanmu.  Please remember that you are doing better than you think. Jangan pernah merasa bahwa dirimu tidak cukup hanya karena ada sesuatu yang belum berhasil kamu capai. Jangan biarkan satu kegagalan membuatmu melupakan begitu banyak hal baik yang sudah kamu lakukan. Aku harap kamu selalu bisa melihat dirimu dengan penuh rasa bangga karna aku pun begitu, sebagaimana orang lain mungkin melihat begitu banyak hal istimewa dalam dirimu yang ga semua orang mempunyainya. Aku berharap suatu hari nanti, ketika kita melihat kembali tahun ini, kita bisa tersenyum dan berkata bahwa ternyata ada begitu banyak hal indah yang berhasil kita lewati. Ada begitu banyak pencapaian yang patut dirayakan, begitu banyak kenangan yang layak dikenang, dan begitu banyak alasan untuk berterima kasih kepada kehidupan. Here's to another year, another chapter, another thousand memories, and countless beautiful possibilities.",
+          "i am very proud of you Frizka Nayla Sakhi"
+        ],
+        showSign: true
+      }
+    ];
+
+    const TOTAL_PAGES = pages.length;
+    let currentPage = 0;
+    let typingTimer = null;
+    let activeAudio = null;
+
+    const cloudOverlay = document.getElementById("cloud-overlay");
+    const lockedView = document.getElementById("locked-view");
+    const pinView = document.getElementById("pin-view");
+    const letterView = document.getElementById("letter-view");
+    const finalCountdownView = document.getElementById("final-countdown-view");
+    const pinInput = document.getElementById("pin-input");
+    const errorMsg = document.getElementById("error-msg");
+    const accessMusic = document.getElementById("access-music");
+    const febMusic = document.getElementById("feb-music");
+    const musicBtn = document.getElementById("music-btn");
+
+    window.addEventListener("load", () => {
+      setTimeout(() => cloudOverlay.classList.add("open"), 280);
+    });
+
+    function playTrack(audioEl) {
+      activeAudio = audioEl;
+      [accessMusic, febMusic].forEach((el) => {
+        if (el !== audioEl) el.pause();
+      });
+      musicBtn.classList.add("visible");
+      audioEl.currentTime = 0;
+      audioEl.play().then(() => {
+        document.getElementById("music-text").innerText = "Jeda Musik";
+        document.getElementById("music-icon").innerText = "❚❚";
+      }).catch(() => {
+        document.getElementById("music-text").innerText = "Putar Musik";
+        document.getElementById("music-icon").innerText = "♪";
+      });
+    }
+
+    function startAccessMusic() {
+      playTrack(accessMusic);
+    }
+
+    function startFebMusic() {
+      playTrack(febMusic);
+    }
+
+    function toggleMusic() {
+      const targetAudio = activeAudio || accessMusic;
+      const textEl = document.getElementById("music-text");
+      const iconEl = document.getElementById("music-icon");
+      if (targetAudio.paused) {
+        targetAudio.play().then(() => {
+          textEl.innerText = "Jeda Musik";
+          iconEl.innerText = "❚❚";
+        }).catch(() => {});
+      } else {
+        targetAudio.pause();
+        textEl.innerText = "Putar Musik";
+        iconEl.innerText = "♪";
+      }
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+
+      const distance = targetDate - now;
+      if (distance <= 0) {
+        lockedView.style.display = "none";
+        if (letterView.style.display !== "block" && finalCountdownView.style.display !== "block") {
+          pinView.style.display = "block";
+        }
+      } else {
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const h = Math.floor((distance / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((distance / (1000 * 60)) % 60);
+        const s = Math.floor((distance / 1000) % 60);
+
+        document.getElementById("days").innerText = String(d).padStart(2, "0");
+        document.getElementById("hours").innerText = String(h).padStart(2, "0");
+        document.getElementById("minutes").innerText = String(m).padStart(2, "0");
+        document.getElementById("seconds").innerText = String(s).padStart(2, "0");
+      }
+
+      const febDistance = Math.max(0, febTargetDate - now);
+      const fd = Math.floor(febDistance / (1000 * 60 * 60 * 24));
+      const fh = Math.floor((febDistance / (1000 * 60 * 60)) % 24);
+      const fm = Math.floor((febDistance / (1000 * 60)) % 60);
+      const fs = Math.floor((febDistance / 1000) % 60);
+
+      document.getElementById("feb-days").innerText = String(fd).padStart(2, "0");
+      document.getElementById("feb-hours").innerText = String(fh).padStart(2, "0");
+      document.getElementById("feb-minutes").innerText = String(fm).padStart(2, "0");
+      document.getElementById("feb-seconds").innerText = String(fs).padStart(2, "0");
+    }
+
+    function checkPin() {
+      if (pinInput.value.trim() === SECRET_PIN) {
+        startAccessMusic();
+        cloudOverlay.classList.remove("open");
+        setTimeout(() => {
+          pinView.style.display = "none";
+          goToLetterPage(0);
+          cloudOverlay.classList.add("open");
+        }, 650);
+      } else {
+        errorMsg.innerText = "PIN-nya belum tepat, coba ingat lagi ya.";
+        pinInput.value = "";
+        pinInput.focus();
+      }
+    }
+
+    function createPenSvg() {
+      return `
+        <span class="pen-cursor" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      `;
+    }
+
+    function goToLetterPage(index) {
+      document.body.classList.remove("sky-mode");
+      lockedView.style.display = "none";
+      pinView.style.display = "none";
+      finalCountdownView.style.display = "none";
+      letterView.style.display = "block";
+      renderPage(index);
+    }
+
+    function goToFinalCountdown() {
+      clearTimeout(typingTimer);
+      cloudOverlay.classList.remove("open");
+      setTimeout(() => {
+        document.body.classList.add("sky-mode");
+        lockedView.style.display = "none";
+        pinView.style.display = "none";
+        letterView.style.display = "none";
+        finalCountdownView.style.display = "block";
+        startFebMusic();
+        cloudOverlay.classList.add("open");
+      }, 650);
+    }
+
+    function renderPage(index) {
+      clearTimeout(typingTimer);
+      currentPage = index;
+      const page = pages[index];
+
+      document.getElementById("page-title").innerText = page.title;
+      document.getElementById("page-indicator").innerText = `${index + 1} / ${TOTAL_PAGES}`;
+      document.getElementById("btn-prev").disabled = index === 0;
+      document.getElementById("btn-skip").style.display = "inline";
+
+      const btnNext = document.getElementById("btn-next");
+      btnNext.innerText = index === pages.length - 1 ? "Selesai" : "Berikutnya";
+      btnNext.onclick = () => changePage(1);
+
+      const signEl = document.getElementById("letter-sign");
+      signEl.classList.remove("visible");
+
+      const stage = document.getElementById("paper-stage");
+      stage.innerHTML = page.paragraphs
+        .map((_, i) => `<p class="typed-paragraph" id="para-${i}"></p>`)
+        .join("");
+
+      let pIndex = 0;
+      let cIndex = 0;
+
+      function typeNextChar() {
+        const currentText = page.paragraphs[pIndex];
+        const targetEl = document.getElementById(`para-${pIndex}`);
+
+        if (cIndex <= currentText.length) {
+          const shown = currentText.slice(0, cIndex);
+          const lastChar = shown.slice(-1);
+          targetEl.innerHTML = shown + createPenSvg();
+          cIndex++;
+
+          const extraPause = /[.,!?;:—]/.test(lastChar) ? PUNCTUATION_PAUSE_MS : 0;
+          typingTimer = setTimeout(typeNextChar, CHAR_DELAY_MS + extraPause);
+        } else {
+          targetEl.innerHTML = currentText;
+          pIndex++;
+          cIndex = 0;
+          if (pIndex < page.paragraphs.length) {
+            typingTimer = setTimeout(typeNextChar, PARAGRAPH_PAUSE_MS);
+          } else {
+            document.getElementById("btn-skip").style.display = "none";
+            if (page.showSign) signEl.classList.add("visible");
+          }
+        }
+      }
+
+      typeNextChar();
+    }
+
+    function revealCurrentPageInstant() {
+      clearTimeout(typingTimer);
+      const page = pages[currentPage];
+      page.paragraphs.forEach((text, i) => {
+        const el = document.getElementById(`para-${i}`);
+        if (el) el.innerHTML = text;
+      });
+      document.getElementById("btn-skip").style.display = "none";
+      if (page.showSign) document.getElementById("letter-sign").classList.add("visible");
+    }
+
+    function changePage(delta) {
+      const next = currentPage + delta;
+      if (next < 0) return;
+      if (next < pages.length) {
+        renderPage(next);
+      } else {
+        goToFinalCountdown();
+      }
+    }
+
+    function replayCurrentPage() {
+      renderPage(currentPage);
+    }
+
+    pinInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") checkPin();
+    });
+
+    updateCountdown();
+    const countdownTimer = setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
